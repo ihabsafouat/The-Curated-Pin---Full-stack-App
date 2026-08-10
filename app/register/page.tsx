@@ -2,8 +2,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import AuthForm from "../components/AuthForm";
 import { authIsConfigured, getCurrentUser, safeReturnTo } from "../security/auth";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Create a Reader Account", description: "Create a free The Curated Pin account to sync favorites and read-later guides.", robots: { index: false, follow: true } };
 
 export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ returnTo?: string }> }) {
   const params = await searchParams;

@@ -6,6 +6,8 @@ export type SiteRuntimeEnv = {
   JWT_SECRET?: string;
   RATE_LIMIT_SECRET?: string;
   NODE_ENV?: string;
+  NEXT_PUBLIC_GA_ID?: string;
+  NEXT_PUBLIC_SITE_URL?: string;
 };
 
 declare global {

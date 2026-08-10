@@ -10,6 +10,8 @@ interface Env {
   DATABASE_URL?: string;
   JWT_SECRET?: string;
   RATE_LIMIT_SECRET?: string;
+  NEXT_PUBLIC_GA_ID?: string;
+  NEXT_PUBLIC_SITE_URL?: string;
   IMAGES: {
     input(stream: ReadableStream): {
       transform(options: Record<string, unknown>): {
@@ -55,7 +57,7 @@ const worker = {
     headers.set("Cross-Origin-Opener-Policy", "same-origin");
     headers.set(
       "Content-Security-Policy",
-      "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; upgrade-insecure-requests",
+      "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com; upgrade-insecure-requests",
     );
     if (url.protocol === "https:") headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
     if (url.pathname.startsWith("/api/auth") || url.pathname.startsWith("/admin") || url.pathname === "/account") {

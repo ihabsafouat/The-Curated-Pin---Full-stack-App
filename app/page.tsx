@@ -2,6 +2,8 @@ import { getPublishedArticles } from "../db/data";
 import { InlineNewsletter } from "./components/NewsletterSignup";
 import Link from "next/link";
 import AccountLink from "./components/AccountLink";
+import StructuredData from "./components/StructuredData";
+import { faqs } from "./site";
 
 export const dynamic = "force-dynamic";
 
@@ -44,14 +46,14 @@ export default async function Home() {
 
     <section className="hero shell">
       <p className="eyebrow"><i/> THE CURATED EDIT</p>
-      <div className="heroTitle"><h1>Ideas worth saving.<br/><em>Guides worth using.</em></h1><p>Thoughtful finds for pets, personal style, beautiful homes and creative side projects—edited to help you spend less time scrolling and more time enjoying.</p></div>
+      <div className="heroTitle"><h1>Ideas worth saving.<br/><em>Guides worth using.</em></h1><div className="heroPromise"><p>Thoughtful finds for pets, personal style, beautiful homes and creative side projects—edited to help you spend less time scrolling and more time enjoying.</p><div className="heroCtas"><a className="primaryCta" href="#latest">Explore the latest</a><a className="secondaryCta" href="#newsletter">Get the Sunday Save →</a></div></div></div>
 
       <div className="featured">
         <a className="lead" href={`/article/${feature.slug}`}>
-          <div className="photo"><img src={feature.image} alt="Soft neutral French manicure"/><span>Editor&apos;s pick</span></div>
+          <div className="photo"><img src={feature.image} alt={`Featured image for ${feature.title}`}/><span>Editor&apos;s pick</span></div>
           <div className="leadCopy"><small>{feature.category}</small><h2>{feature.title}</h2><p>{feature.dek}</p><b>Read the guide <Arrow/></b></div>
         </a>
-        <div className="sideList">{sideStories.map((story) => <a className="side" href={`/article/${story.slug}`} key={story.title}><img src={story.image} alt=""/><div><small>{story.category}</small><h3>{story.title}</h3><p>Practical ideas, carefully edited for real life.</p><b>↗</b></div></a>)}</div>
+        <div className="sideList">{sideStories.map((story) => <a className="side" href={`/article/${story.slug}`} key={story.title}><img src={story.image} alt={`Preview for ${story.title}`}/><div><small>{story.category}</small><h3>{story.title}</h3><p>Practical ideas, carefully edited for real life.</p><b>↗</b></div></a>)}</div>
       </div>
     </section>
 
@@ -59,7 +61,7 @@ export default async function Home() {
 
     <section className="section shell" id="latest">
       <div className="sectionHead"><div><small>FRESHLY CURATED</small><h2>New this week</h2></div><a href="#departments">See all stories <Arrow/></a></div>
-      <div className="storyGrid">{latest.map((story, i) => <article key={story.title}><a className="storyImage" href={`/article/${story.slug}`}><img src={story.image} alt=""/><b>0{i+1}</b></a><small>{story.category}</small><h3><a href={`/article/${story.slug}`}>{story.title}</a></h3><div className="meta"><span>{story.readTime}</span><a href="/saved">Saved library →</a></div></article>)}</div>
+      <div className="storyGrid">{latest.map((story, i) => <article key={story.title}><a className="storyImage" href={`/article/${story.slug}`}><img src={story.image} alt={`Preview for ${story.title}`}/><b>0{i+1}</b></a><small>{story.category}</small><h3><a href={`/article/${story.slug}`}>{story.title}</a></h3><div className="meta"><span>{story.readTime}</span><a href="/saved">Saved library →</a></div></article>)}</div>
     </section>
 
     <section className="departments" id="departments"><div className="shell">
@@ -75,8 +77,12 @@ export default async function Home() {
       </div>
     </section>
 
+    <section className="fieldNotes"><div className="shell fieldNotesGrid"><div><small>HONESTLY DOCUMENTED</small><h2>From pin signal<br/>to useful idea.</h2><p>Our Field Notes show how a Pinterest pattern becomes an editorial guide or digital-product concept—including what is still being tested and what we refuse to claim without evidence.</p><Link href="/case-studies" className="primaryCta">Read the Field Notes</Link></div><Link href="/case-studies" className="fieldNoteCard"><span>IN PROGRESS · DIGITAL STUDIO</span><h3>How a single-flower search pattern shaped a focused PNG collection</h3><p>Signal, decision, product structure and the measurements that come next—without invented sales numbers.</p><b>View the case study →</b></Link></div></section>
+
+    <section className="faqSection shell"><div className="faqIntro"><small>GOOD TO KNOW</small><h2>Questions, answered plainly.</h2><p>How the publication works, how recommendations are chosen and what happens when you save or subscribe.</p><Link href="/editorial-policy">Read our editorial policy →</Link></div><div className="faqList">{faqs.map((faq, index) => <details key={faq.question} open={index === 0}><summary><span>0{index + 1}</span>{faq.question}<b>+</b></summary><p>{faq.answer}</p></details>)}</div><StructuredData data={{"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map((faq)=>({"@type":"Question",name:faq.question,acceptedAnswer:{"@type":"Answer",text:faq.answer}}))}}/></section>
+
     <section className="newsletter" id="newsletter"><div className="shell"><div><small>A BETTER KIND OF INBOX</small><h2>The Sunday Save</h2><p>Five good ideas. One useful guide. Zero inbox clutter. A small edit of what&apos;s worth keeping, sent once a week.</p></div><InlineNewsletter/></div></section>
 
-    <footer><div className="footerGrid shell"><div><Brand/><p>A thoughtful edit for everyday life.</p></div><div><h4>Explore</h4><Link href="/category/cats">Cats</Link><Link href="/category/dogs">Dogs</Link><Link href="/category/home-and-decor">Home & Decor</Link></div><div><h4>Style</h4><Link href="/category/jewelry">Jewelry</Link><Link href="/category/nails">Nails</Link><Link href="/category/digital-studio">Digital Studio</Link></div><div><h4>About</h4><a href="/saved">Saved guides</a><a href="#disclosure">Affiliate disclosure</a><a href="mailto:hello@thecuratedpin.com">Contact</a><a href="/admin/login">Publisher login</a></div></div><div className="footerBottom shell" id="disclosure"><span>© 2026 The Curated Pin</span><span>Independent editorial • Some links may be affiliate links.</span><span>Privacy · Terms</span></div></footer>
+    <footer><div className="footerGrid shell"><div><Brand/><p>A thoughtful edit for everyday life.</p></div><div><h4>Explore</h4><Link href="/category/cats">Cats</Link><Link href="/category/dogs">Dogs</Link><Link href="/category/home-and-decor">Home & Decor</Link><Link href="/case-studies">Field Notes</Link></div><div><h4>Style</h4><Link href="/category/jewelry">Jewelry</Link><Link href="/category/nails">Nails</Link><Link href="/category/digital-studio">Digital Studio</Link><Link href="/saved">Saved guides</Link></div><div><h4>About</h4><Link href="/editorial-policy">Editorial & affiliate policy</Link><Link href="/contact">Contact & feedback</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/admin/login">Publisher login</Link></div></div><div className="footerBottom shell" id="disclosure"><span>© 2026 The Curated Pin</span><span>Independent editorial • Some links may be affiliate links.</span><span><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></span></div></footer>
   </main>;
 }

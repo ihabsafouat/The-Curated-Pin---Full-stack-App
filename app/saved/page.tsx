@@ -3,8 +3,10 @@ import SubFooter from "../components/SubFooter";
 import SavedLibrary from "../components/SavedLibrary";
 import { getPublishedArticles } from "../../db/data";
 import { getCurrentUser } from "../security/auth";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Saved Guides", description: "Your private favorites and read-later library on The Curated Pin.", robots: { index: false, follow: true } };
 
 export default async function SavedPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const [articles,user,params] = await Promise.all([getPublishedArticles(),getCurrentUser(),searchParams]);

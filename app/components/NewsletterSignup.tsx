@@ -15,6 +15,7 @@ function SignupForm({ source, compact = false, onSuccess }: { source: string; co
       localStorage.setItem("tcp:newsletter-subscribed", "1");
       setState("done");
       onSuccess?.();
+      window.setTimeout(() => window.location.assign(`/thank-you?source=${encodeURIComponent(source)}`), 650);
     } catch { setState("error"); }
   };
   if (state === "done") return <p className="formSuccess">You&apos;re on the list. See you Sunday ✦</p>;

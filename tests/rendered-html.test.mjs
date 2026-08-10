@@ -9,6 +9,18 @@ test("renders development preview metadata", async () => {
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
+  const d1 = {
+    prepare() {
+      const statement = {
+        bind() { return statement; },
+        async all() { return { results: [] }; },
+        async run() { return { meta: { changes: 0 } }; },
+      };
+      return statement;
+    },
+    async batch() { return []; },
+  };
+
   const response = await worker.fetch(
     new Request("http://localhost/", {
       headers: { accept: "text/html" },
@@ -17,6 +29,7 @@ test("renders development preview metadata", async () => {
       ASSETS: {
         fetch: async () => new Response("Not found", { status: 404 }),
       },
+      DB: d1,
     },
     {
       waitUntil() {},

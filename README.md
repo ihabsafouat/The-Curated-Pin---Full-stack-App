@@ -123,6 +123,7 @@ npm run db:generate
 npm run typecheck
 npm run lint
 npm test
+npm audit --omit=dev
 ```
 
 ## Push to your own GitHub repository

@@ -3,8 +3,10 @@ import SubFooter from "../components/SubFooter";
 import SubHeader from "../components/SubHeader";
 import LogoutButton from "../components/LogoutButton";
 import { requireUser, roleAtLeast } from "../security/auth";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Your Account", description: "Manage your private The Curated Pin reader account.", robots: { index: false, follow: false } };
 
 export default async function AccountPage({ searchParams }: { searchParams: Promise<{ denied?: string }> }) {
   const user = await requireUser("/account");
